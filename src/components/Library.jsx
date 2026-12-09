@@ -1,9 +1,7 @@
 import { useMemo, useState } from "react";
 import { HAN, KANA, HANGUL, dominantLang } from "../lib/romanize.js";
 import { hasTimestamps } from "../lib/lrc.js";
-import { lightSearchText } from "../lib/searchIndex.js";
-
-const normQ = (s) => (s || "").toLowerCase().replace(/\s+/g, " ").trim();
+import { lightSearchText, normalizeQuery as normQ } from "../lib/searchIndex.js";
 // Rank a match: title-prefix > title > artist > romanized title/artist > lyrics
 // body. `head` is the title+artist text (with romanizations); the full index
 // (which also has lyrics) was already used to decide membership.

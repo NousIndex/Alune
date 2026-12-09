@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { lightSearchText } from "../lib/searchIndex.js";
+import { lightSearchText, normalizeQuery } from "../lib/searchIndex.js";
 
 const MAX_RESULTS = 8;
 
@@ -7,8 +7,8 @@ const MAX_RESULTS = 8;
 // Lyric-body matches are intentionally left to the sidebar — the overlay is a
 // fast "jump to a song" affordance, not a full-text grep.
 function scoreMatch(song, indexText, q) {
-  const t = (song.title || "").toLowerCase();
-  const a = (song.artist || "").toLowerCase();
+  const t = normalizeQuery(song.title);
+  const a = normalizeQuery(song.artist);
   if (t.startsWith(q)) return 4;
   if (t.includes(q)) return 3;
   if (a.includes(q)) return 2;
@@ -48,7 +48,7 @@ export default function SearchOverlay({
   }, [library]);
 
   const results = useMemo(() => {
-    const term = q.trim().toLowerCase();
+    const term = normalizeQuery(q);
     if (!term) return [];
     const scored = [];
     for (const s of library) {
